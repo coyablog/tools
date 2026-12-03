@@ -320,12 +320,59 @@ function syncFromInput(){
   lastText = newT;
 }
 
+/* ===== 復原／重做：同時記錄文字與每個字元的樣式 ===== */
+const undoStack = [];
+const redoStack = [];
+let lastPushKind = null;
+let lastPushTime = 0;
+
+function snapshot(){
+  return { text: ta.value, styles: styles.map(clone), s: ta.selectionStart, e: ta.selectionEnd };
+}
+
+/* 連續輸入的字元合併為一步；樣式操作與換行等則各自成一步 */
+function pushUndo(kind){
+  const now = Date.now();
+  if (kind === "type" && lastPushKind === "type"){
+    lastPushTime = now;
+    return;
+  }
+  undoStack.push(snapshot());
+  if (undoStack.length > 200) undoStack.shift();
+  redoStack.length = 0;
+  lastPushKind = kind;
+  lastPushTime = now;
+}
+
+function restoreSnapshot(snap){
+  ta.value = snap.text;
+  styles = snap.styles.map(clone);
+  lastText = snap.text;
+  ta.setSelectionRange(snap.s, snap.e);
+  lastPushKind = null;
+  render();
+  refreshFmtButtons();
+}
+
+function undo(){
+  if (!undoStack.length){ toast("沒有可以復原的操作"); return; }
+  redoStack.push(snapshot());
+  restoreSnapshot(undoStack.pop());
+}
+
+function redo(){
+  if (!redoStack.length){ toast("沒有可以重做的操作"); return; }
+  undoStack.push(snapshot());
+  restoreSnapshot(redoStack.pop());
+}
+
 function selection(){ return { s: ta.selectionStart, e: ta.selectionEnd }; }
 
 /* 對選取範圍套用修改；每個字元的樣式物件彼此獨立，直接覆寫即可 */
 function applyToSel(fn){
   const {s,e} = selection();
   if (s === e){ toast("請先在輸入框中選取要套用的文字"); return false; }
+  pushUndo("style");
   for (let i = s; i < e; i++) fn(styles[i], i - s, e - s);
   render();
   ta.focus();
@@ -386,8 +433,9 @@ function codeFor(c, isBg){
   const base = c.i < 8 ? (isBg ? 40 : 30) + c.i : (isBg ? 100 : 90) + (c.i - 8);
   return String(base);
 }
-function sgr(st){
-  const c = ["0"];
+/* prev 為目前已生效的樣式；若 prev 是預設值就不需要 0 重設，省略 0; */
+function sgr(st, prev){
+  const c = prev && isDef(prev) ? [] : ["0"];
   if (st.bo) c.push("1");
   if (st.it) c.push("3");
   if (st.u)  c.push("4");
@@ -420,7 +468,7 @@ function toAnsi(){
     let out = "", cur = DEF();
     for (const r of line){
       if (r.k !== key(cur)){
-        out += isDef(r.st) ? "\u001b[0m" : sgr(r.st);
+        out += isDef(r.st) ? "\u001b[0m" : sgr(r.st, cur);
         cur = r.st;
       }
       out += r.text;
@@ -554,11 +602,43 @@ function setMode(m){
 document.getElementById("modeFg").onclick = () => setMode("fg");
 document.getElementById("modeBg").onclick = () => setMode("bg");
 document.getElementById("resetCur").onclick = () => applyToSel(st => { st[mode === "fg" ? "f" : "b"] = null; });
-document.getElementById("fmtClear").onclick = () => applyToSel(st => Object.assign(st, DEF()));
+document.getElementById("fmtClear").onclick = () => applyToSel(st => { st.bo = false; st.it = false; st.u = false; st.st = false; });
 document.getElementById("fmtBo").onclick = () => toggleFmt("bo");
 document.getElementById("fmtIt").onclick = () => toggleFmt("it");
 document.getElementById("fmtU").onclick = () => toggleFmt("u");
 document.getElementById("fmtSt").onclick = () => toggleFmt("st");
+
+/* 文字編輯前先記錄，並攔截瀏覽器原生復原（原生復原不會同步樣式） */
+ta.addEventListener("beforeinput", e => {
+  if (e.inputType === "historyUndo"){ e.preventDefault(); undo(); return; }
+  if (e.inputType === "historyRedo"){ e.preventDefault(); redo(); return; }
+  // 輸入法組字已在 compositionstart 記錄過，組字期間的每個按鍵不另外記錄
+  if (e.isComposing || /Composition/.test(e.inputType)) return;
+  // 空白與刪除併入前一個字的步驟；新詞的第一個字、換行、貼上則另起一步
+  const t = e.inputType;
+  const isTyping = /^(insert|delete)/.test(t) && t !== "insertFromPaste" && t !== "insertLineBreak" && t !== "insertParagraph";
+  let kind = "edit";
+  if (isTyping){
+    const ch = e.data || "";
+    const prevCh = ta.value[ta.selectionStart - 1] || "";
+    const startsWord = ch !== "" && !/\s/.test(ch) && /\s/.test(prevCh);
+    kind = startsWord ? "edit" : "type";
+  }
+  pushUndo(kind);
+});
+
+/* 輸入法組字：開始組字時記錄一次，組字中的所有變動視為同一步 */
+ta.addEventListener("compositionstart", () => {
+  const prevCh = ta.value[ta.selectionStart - 1] || "";
+  pushUndo(prevCh && !/\s/.test(prevCh) ? "type" : "edit");
+});
+
+document.addEventListener("keydown", e => {
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === "z" && !e.shiftKey){ e.preventDefault(); undo(); }
+  else if ((k === "z" && e.shiftKey) || k === "y"){ e.preventDefault(); redo(); }
+});
 
 ta.addEventListener("input", () => { syncFromInput(); render(); });
 ["select","keyup","mouseup","touchend"].forEach(ev => ta.addEventListener(ev, () => setTimeout(refreshFmtButtons, 0)));
