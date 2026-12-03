@@ -8,137 +8,476 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e7a54a'/%3E%3Ctext x='32' y='44' font-size='30' text-anchor='middle' font-family='sans-serif' font-weight='700' fill='%23121317'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC&family=Source+Code+Pro&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#121317; --surface:#1a1c22; --surface-2:#22252d; --border:#2e323d; --border-2:#3d4350;
-  --text:#eceef2; --text-2:#b4b9c5; --text-3:#858b9a;
-  --accent:#e7a54a; --accent-hover:#f0b462; --accent-ink:#1a1206;
-  --ok:#7bc47f; --bad:#e88a8a; --warn:#e7c24a;
-  --radius:12px; --radius-sm:8px;
-  --sans:"Noto Sans TC","Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;
-  --mono:"Noto Sans Mono","Noto Sans Mono CJK TC",ui-monospace,Menlo,Consolas,monospace;
-  color-scheme:dark;
+:root {
+    --bg: #121214;
+    --surface: #1A1A1E;
+    --surface-2: #222225;
+    --border: #303035;
+    --text: #eceef2;
+    --text-2: #b4b9c5;
+    --text-3: #858b9a;
+    --toast-bg: #4F000F;
+    --toast-side: #F87E7A;
+    --title: #333338;
+    --accent: #5865F2;
+    --accent-hover: #4452BB;
+    --accent-ink: #FFFFFF;
+    --ok: #45A366;
+    --bad: #DA3E44;
+    --warn: #FFC04E;
+    --radius: 12px;
+    --radius-sm: 8px;
+    --sans: "Noto Sans TC", sans-serif;
+    --mono: "Source Code Pro", monospace;
+    color-scheme: dark;
 }
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:16px;
-  line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-body{padding:env(safe-area-inset-top,0) env(safe-area-inset-right,0) env(safe-area-inset-bottom,0) env(safe-area-inset-left,0)}
-.wrap{max-width:960px;margin:0 auto;padding:20px 10px;display:flex;flex-direction:column;gap:20px}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px}
-.card-title{font-size:16px;font-weight:bold;letter-spacing:.04em;color:#f0c580;text-align:center;margin:-20px -20px 16px;padding:11px 20px;background:#2a2417;border-bottom:1px solid #3d3322;border-radius:var(--radius) var(--radius) 0 0}
-.group{display:grid;grid-template-columns:72px 1fr;align-items:start;gap:10px}
-.group + .group{margin-top:18px;padding-top:18px;border-top:1px solid var(--border)}
-.group-label{font-size:15px;font-weight:bold;color:var(--text-2);padding-top:8px}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.hint{font-size:14px;color:var(--text-3)}
-.sep{width:1px;height:26px;background:var(--border);margin:0 6px}
-
-button{font:inherit;font-size:15px;font-weight:500;color:var(--text);background:var(--surface-2);border:1px solid var(--border);
-  border-radius:var(--radius-sm);min-height:40px;padding:8px 14px;cursor:pointer;line-height:1.3;
-  transition:background .15s,border-color .15s,transform .05s}
-button:hover{border-color:var(--border-2);background:#2a2e38}
-button:active{transform:translateY(1px)}
-button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-button.on,button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
-button.primary:hover{background:var(--accent-hover);border-color:var(--accent-hover)}
-
-.seg{display:inline-flex;border:1px solid var(--border);border-radius:var(--radius-sm);overflow:hidden}
-.seg button{border:none;border-radius:0;background:transparent;min-height:40px}
-.seg button.on{background:var(--accent);color:var(--accent-ink)}
-
+* {
+    box-sizing: border-box
+}
+html, body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility
+}
+body {
+    padding: env(safe-area-inset-top, 0) env(safe-area-inset-right, 0) env(safe-area-inset-bottom, 0) env(safe-area-inset-left, 0)
+}
+.wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px
+}
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px
+}
+.card-title {
+    font-size: 16px;
+    font-weight: bold;
+    letter-spacing: .04em;
+    color: var(--accent-ink);
+    text-align: center;
+    margin: -20px -20px 16px;
+    padding: 11px 20px;
+    background: var(--title);
+    border-bottom: 1px solid var(--border);
+    border-radius: var(--radius) var(--radius) 0 0;
+}
+.group {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    align-items: start;
+}
+.group+.group {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+}
+.group-label {
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--text-2);
+    padding-top: 8px;
+}
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+.hint {
+    font-size: 14px;
+    color: var(--text-3);
+    text-align: center;
+}
+.sep {
+    width: 1px;
+    height: 30px;
+    background: var(--border);
+    margin: 0 6px
+}
+button {
+    font: inherit;
+    font-size: 15px;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    min-height: 40px;
+    padding: 8px 14px;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: background .15s;
+}
+button:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px
+}
+button.on, button.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-ink);
+}
+button.primary:hover {
+    background: var(--accent-hover);
+    border-color: var(--accent-hover);
+}
 /* 一般色 */
-.swatch{width:40px;height:40px;padding:0;border-radius:var(--radius-sm);border:1px solid rgba(255,255,255,.12)}
-.swatch:hover{transform:translateY(-1px)}
 
-/* 自訂色 */
-.custom-slot{position:relative;width:40px;height:40px;border-radius:var(--radius-sm);overflow:hidden;cursor:pointer;
-  border:2px solid transparent;transition:border-color .15s,transform .05s}
-.custom-slot:hover{transform:translateY(-1px)}
-.custom-slot.sel{border-color:#fff;box-shadow:0 0 0 2px var(--accent)}
-.custom-slot input[type=color]{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);
-  border:none;padding:0;background:none;cursor:pointer}
-.custom-slot input[type=color]::-webkit-color-swatch-wrapper{padding:0}
-.custom-slot input[type=color]::-webkit-color-swatch{border:none}
-.custom-slot input[type=color]::-moz-color-swatch{border:none}
-.custom-current{display:inline-flex;align-items:center;gap:10px;font-size:15px;color:var(--text-2);
-  background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:6px 12px 6px 6px;min-height:40px}
-.custom-current i{width:28px;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.14);display:inline-block}
-.custom-current code{font-family:var(--mono);color:var(--text);font-size:15px}
+.swatch,
+.custom-slot {
+    position: relative;
+    width: 40px;
+    height: 40px;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    cursor: pointer;
+}
+.custom-slot.sel {
+    border-color: #fff;
+    box-shadow: 0 0 0 2px var(--accent);
+}
+.custom-slot input[type=color] {
+    position: absolute;
+    inset: -6px;
+    width: calc(100% + 12px);
+    height: calc(100% + 12px);
+    border: none;
+    padding: 0;
+    background: none;
+    cursor: pointer;
+}
+.custom-slot input[type=color]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.custom-slot input[type=color]::-webkit-color-swatch {
+    border: none;
+}
+.custom-slot input[type=color]::-moz-color-swatch {
+    border: none;
+}
+.custom-current {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 15px;
+    color: var(--text-2);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px 6px 6px;
+    min-height: 40px;
+}
+.custom-current i {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, .14);
+    display: inline-block;
+}
+.custom-current code {
+    font-family: var(--mono);
+    color: var(--text);
+    font-size: 15px;
+}
+/* 效果卡片 */
 
-/* 效果卡片（彩虹／漸層／斑馬紋共用結構） */
-.fx-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.fx-card{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;display:flex;flex-direction:column;gap:12px}
-.fx-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.fx-name{font-weight:600;font-size:16px}
-.fx-head .hint{font-size:13px}
-.fx-preview{height:12px;border-radius:999px}
-.fx-fields{display:flex;flex-direction:column;gap:8px;min-height:100px}
-.cf{flex:1;display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);
-  border-radius:var(--radius-sm);padding:6px 10px 6px 6px;cursor:pointer;min-width:0}
-.cf:hover{border-color:var(--border-2)}
-.cf input[type=color]{width:34px;height:34px;padding:0;border:none;background:none;cursor:pointer;flex:none}
-.cf input[type=color]::-webkit-color-swatch-wrapper{padding:0}
-.cf input[type=color]::-webkit-color-swatch{border:1px solid rgba(255,255,255,.14);border-radius:6px}
-.cf input[type=color]::-moz-color-swatch{border:1px solid rgba(255,255,255,.14);border-radius:6px}
-.cf-meta{display:flex;flex-direction:column;line-height:1.3;min-width:0}
-.cf-meta small{font-size:13px;color:var(--text-3)}
-.cf-meta code{font-family:var(--mono);font-size:13px;color:var(--text)}
-.cf-static{flex:1;display:flex;align-items:center;font-size:14px;color:var(--text-3);
-  border:1px dashed var(--border-2);border-radius:var(--radius-sm);padding:6px 12px;line-height:1.4}
-.fx-card button.apply{width:100%}
-
-textarea{width:100%;height:380px;min-height:260px;resize:vertical;padding:18px;border-radius:var(--radius);
-  border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:17px;line-height:1.75;
-  font-family:var(--mono);transition:border-color .15s}
-textarea:focus{outline:none;border-color:var(--accent)}
-textarea::placeholder{color:var(--text-3)}
-.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--text-3);margin-top:6px;padding:0 4px}
-
-
-.editor-card .card-title{margin-bottom:12px}
-.editor-card textarea{border:1px solid var(--border-2);background:#15161b;padding:14px 16px;width:100%;height:340px;min-height:240px;border-radius:8px}
-.editor-card textarea:focus{outline:none;border-color:var(--accent)}
-.editor-card .meta{padding:0 2px}
-
+.fx-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+.fx-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.fx-head {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 8px;
+}
+.fx-name {
+    font-weight: bold;
+    font-size: 16px;
+}
+.fx-head .hint {
+    font-size: 13px;
+}
+.fx-preview {
+    height: 12px;
+    border-radius: 999px;
+}
+.fx-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 100px;
+}
+.cf {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 10px 6px 6px;
+    cursor: pointer;
+    min-width: 0;
+}
+.cf:hover {
+    border-color: var(--border);
+}
+.cf input[type=color] {
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: none;
+    background: none;
+    cursor: pointer;
+    flex: none;
+}
+.cf input[type=color]::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+.cf input[type=color]::-webkit-color-swatch {
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 6px;
+}
+.cf input[type=color]::-moz-color-swatch {
+    border: 1px solid rgba(255, 255, 255, .14);
+    border-radius: 6px;
+}
+.cf-meta {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.3;
+    min-width: 0;
+}
+.cf-meta small {
+    font-size: 13px;
+    color: var(--text-3);
+}
+.cf-meta code {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--text);
+}
+.cf-static {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    color: var(--text-3);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-sm);
+    padding: 6px 12px;
+    line-height: 1.4;
+}
+.fx-card button.apply {
+    width: 100%;
+}
+textarea {
+    width: 100%;
+    height: 380px;
+    min-height: 260px;
+    resize: vertical;
+    padding: 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 17px;
+    line-height: 1.75;
+    font-family: var(--mono);
+    transition: border-color .15s;
+}
+textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+textarea::placeholder {
+    color: var(--text-3);
+}
+.meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 14px;
+    color: var(--text-3);
+    margin-top: 6px;
+    padding: 0 4px;
+}
+.editor-card .card-title {
+    margin-bottom: 12px;
+}
+.editor-card textarea {
+    border: 1px solid var(--border);
+    background: #15161b;
+    padding: 14px 16px;
+    width: 100%;
+    height: 180px;
+    min-height: 100px;
+    border-radius: 8px;
+}
+.editor-card textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+}
+.editor-card .meta {
+    padding: 0 2px;
+}
 /* 預覽：每種配色一行 */
-.previews{display:flex;flex-direction:column;gap:18px}
-.pv-row{display:flex;flex-direction:column;gap:8px;min-width:0}
-.pv-label{font-size:14px;color:var(--text-3)}
-.pv-label b{color:var(--text-2);font-weight:600}
-.discord-msg{border-radius:var(--radius-sm);padding:14px 16px;min-height:96px;
-  font-family:"gg sans","Noto Sans TC","Noto Sans",-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.45;
-  word-break:break-word}
-.codeblock{border-radius:6px;padding:12px 14px;min-height:96px;white-space:pre-wrap;
-  font-family:var(--mono);font-size:15px;line-height:1.5}
-.codeblock .placeholder{opacity:.55;font-family:var(--sans)}
 
-/* 原始語法：點擊即複製 */
-.source{position:relative}
-.source pre{margin:0;background:var(--surface-2);border:1px dashed var(--border-2);border-radius:var(--radius-sm);
-  padding:16px 18px;font-family:var(--mono);font-size:14px;line-height:1.65;
-  color:var(--text-2);white-space:pre-wrap;word-break:break-all;max-height:280px;overflow:auto;cursor:pointer;
-  transition:border-color .15s,background .15s}
-.source pre:hover{border-color:var(--accent);background:#262a33}
-.source pre:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.source .badge{position:absolute;top:10px;right:10px;font-size:13px;padding:4px 12px;border-radius:999px;
-  background:rgba(18,19,23,.9);color:var(--text-2);pointer-events:none;transition:all .15s}
-.source.copied pre{border-color:var(--ok)}
-.source.copied .badge{background:var(--ok);color:#0f1a10}
-.btn-copy{width:100%;min-height:50px;font-size:17px;margin-top:14px}
-.btn-copy.done{background:var(--ok);border-color:var(--ok);color:#0f1a10}
-.btn-copy.fail{background:var(--bad);border-color:var(--bad);color:#1a0b0b}
+.previews {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.pv-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+.pv-label {
+    font-size: 14px;
+    color: var(--text-3);
+}
+.pv-label b {
+    color: var(--text-2);
+    font-weight: bold;
+}
+.codeblock {
+    border-radius: 6px;
+    padding: 12px 14px;
+    min-height: 96px;
+    white-space: pre-wrap;
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.5;
+}
+.codeblock .placeholder {
+    opacity: 0.5;
+    font-family: var(--sans);
+}
+/* 原始語法：點擊複製 */
 
-.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(8px);background:#eceef2;color:#121317;
-  padding:12px 20px;border-radius:999px;font-size:15px;font-weight:500;opacity:0;transition:all .2s;pointer-events:none;
-  box-shadow:0 8px 24px rgba(0,0,0,.35);max-width:90vw;text-align:center}
-.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-
-@media (max-width:700px){
-  .group{grid-template-columns:1fr;gap:10px}
-  .group-label{padding-top:0}
-  .wrap{padding:22px 16px 44px}
-  .fx-grid{grid-template-columns:1fr}
+.source {
+    position: relative;
+}
+.source pre {
+    margin: 0;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 16px 18px;
+    font-family: var(--mono);
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-2);
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 280px;
+    overflow: auto;
+    cursor: pointer;
+    transition: border-color .15s, background .15s;
+}
+.source pre:hover {
+    border-color: var(--accent);
+    background: #262a33;
+}
+.source pre:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+.source .badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(18, 19, 23, .9);
+    color: var(--text-2);
+    pointer-events: none;
+    transition: all 0.15s;
+}
+.source.copied pre {
+    border-color: var(--ok)
+}
+.source.copied .badge {
+    background: var(--ok);
+    color: #0f1a10;
+}
+.source.failed pre {
+    border-color: var(--bad)
+}
+.source.failed .badge {
+    background: var(--bad);
+    color: #1a0b0b;
+}
+.source.warn pre {
+    border-color: var(--warn)
+}
+.source.warn .badge {
+    background: var(--warn);
+    color: #1a1606;
+}
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 30px;
+    transform: translateX(-50%) translateY(8px);
+    background: var(--toast-bg);
+    color: var(--text);
+    padding: 12px 20px;
+    border-radius: var(--radius);
+    border: 1px solid var(--toast-side);
+    font-size: 15px;
+    opacity: 0;
+    transition: all 0.2s;
+    pointer-events: none;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.8);
+    text-align: center;
+}
+.toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+@media (max-width:700px) {
+    .group {
+        grid-template-columns: 1fr;
+    }
+    .group-label {
+        padding-top: 0;
+    }
+    .wrap {
+        padding: 22px 16px 44px;
+    }
+    .fx-grid {
+        grid-template-columns: 1fr;
+    }
 }
 </style>
 <script>
@@ -153,46 +492,42 @@ textarea::placeholder{color:var(--text-3)}
 <div class="wrap">
 
   <section class="card">
-    <h2 class="card-title">樣式工具列</h2>
+    <h2 class="card-title">樣式設定</h2>
 
     <div class="group">
       <span class="group-label">文字樣式</span>
       <div class="row">
-        <button id="fmtBo" title="粗體（對選取文字切換）"><b>粗體</b></button>
-        <button id="fmtIt" title="斜體（對選取文字切換）"><i>斜體</i></button>
-        <button id="fmtU" title="底線（對選取文字切換）"><u>底線</u></button>
-        <button id="fmtSt" title="刪除線（對選取文字切換）"><s>刪除</s></button>
+        <button id="fmtBo" title="粗體"><b>粗體</b></button>
+        <button id="fmtIt" title="斜體"><i>斜體</i></button>
+        <button id="fmtU" title="底線"><u>底線</u></button>
+        <button id="fmtSt" title="刪除"><s>刪除</s></button>
         <span class="sep"></span>
-        <button id="fmtClear" title="清除選取文字的所有樣式">清除文字樣式</button>
+        <button id="fmtClear" class="primary" title="清除選取文字的樣式">清除文字樣式</button>
       </div>
     </div>
 
     <div class="group">
       <span class="group-label">套用目標</span>
       <div class="row">
-        <div class="seg" role="group" aria-label="套用到">
-          <button id="modeFg" class="on">文字</button>
-          <button id="modeBg">背景</button>
-        </div>
-        <button id="resetCur" title="取消目前模式的顏色">清除顏色</button>
-        <span class="hint">先選取文字，再點選顏色</span>
+        <button id="modeFg" class="on" title="套用到文字色">文字</button>
+        <button id="modeBg" title="套用到背景色">背景</button>
+        <span class="sep"></span>
+        <button id="resetCur" class="primary" title="取消目前模式的顏色">清除目標顏色</button>
       </div>
     </div>
 
     <div class="group">
-      <span class="group-label">一般顏色</span>
+      <span class="group-label">預設顏色</span>
       <div id="classic" class="row"></div>
     </div>
 
     <div class="group">
       <span class="group-label">自訂顏色</span>
-      <div class="row" style="flex-direction:column;align-items:stretch;gap:12px">
+      <div class="row">
         <div id="custom" class="row"></div>
-        <div class="row">
-          <span class="custom-current" id="customCurrent"><i></i><span>已選 <code></code></span></span>
-          <button id="applyCustom" class="primary">確認套用</button>
-          <span class="hint">點選色塊調整顏色，再按「確認套用」</span>
-        </div>
+        <span class="sep"></span>
+        <span class="custom-current" id="customCurrent"><i></i><span>已選 <code></code></span></span>
+        <button id="applyCustom" class="primary">確認套用顏色</button>
       </div>
     </div>
 
@@ -201,32 +536,32 @@ textarea::placeholder{color:var(--text-3)}
       <div class="fx-grid">
 
         <div class="fx-card">
-          <div class="fx-head"><span class="fx-name">彩虹色</span></div>
+          <div class="fx-head"><span class="fx-name">彩虹</span></div>
           <div class="fx-preview" style="background:linear-gradient(90deg,#e44,#fd0,#4e4,#4cf,#a4f,#e44)"></div>
           <div class="fx-fields">
             <div class="cf-static">自動產生</div>
           </div>
-          <button class="apply fx" data-fx="rainbow">套用彩虹</button>
+          <button class="apply fx primary" data-fx="rainbow">確認套用效果</button>
         </div>
 
         <div class="fx-card">
-          <div class="fx-head"><span class="fx-name">漸層色</span><span class="hint">起點 → 終點</span></div>
+          <div class="fx-head"><span class="fx-name">漸層</span></div>
           <div class="fx-preview" id="gPrev"></div>
           <div class="fx-fields">
-            <label class="cf"><input type="color" id="gA" value="#FD9855" aria-label="漸層起點"><span class="cf-meta"><small>起點</small><code id="gAHex">#FD9855</code></span></label>
-            <label class="cf"><input type="color" id="gB" value="#D161A2" aria-label="漸層終點"><span class="cf-meta"><small>終點</small><code id="gBHex">#D161A2</code></span></label>
+            <label class="cf"><input type="color" id="gA" aria-label="起點"><span class="cf-meta"><small>起點</small><code id="gAHex"></code></span></label>
+            <label class="cf"><input type="color" id="gB" aria-label="終點"><span class="cf-meta"><small>終點</small><code id="gBHex"></code></span></label>
           </div>
-          <button class="apply fx" data-fx="gradient">套用漸層</button>
+          <button class="apply fx primary" data-fx="gradient">確認套用效果</button>
         </div>
 
         <div class="fx-card">
-          <div class="fx-head"><span class="fx-name">斑馬紋</span><span class="hint">交替兩色</span></div>
+          <div class="fx-head"><span class="fx-name">交替</span></div>
           <div class="fx-preview" id="zPrev"></div>
           <div class="fx-fields">
-            <label class="cf"><input type="color" id="zA" value="#A35454" aria-label="斑馬紋顏色一"><span class="cf-meta"><small>顏色一</small><code id="zAHex">#A35454</code></span></label>
-            <label class="cf"><input type="color" id="zB" value="#FFB2B2" aria-label="斑馬紋顏色二"><span class="cf-meta"><small>顏色二</small><code id="zBHex">#FFB2B2</code></span></label>
+            <label class="cf"><input type="color" id="zA" aria-label="顏色一"><span class="cf-meta"><small>顏色一</small><code id="zAHex"></code></span></label>
+            <label class="cf"><input type="color" id="zB" aria-label="顏色二"><span class="cf-meta"><small>顏色二</small><code id="zBHex"></code></span></label>
           </div>
-          <button class="apply fx" data-fx="zebra">套用斑馬紋</button>
+          <button class="apply fx primary" data-fx="zebra">確認套用效果</button>
         </div>
 
       </div>
@@ -235,12 +570,12 @@ textarea::placeholder{color:var(--text-3)}
 
   <section class="card editor-card">
     <h2 class="card-title">輸入文字</h2>
-    <textarea id="ta" placeholder="在這裡輸入文字，選取後套用顏色或樣式…" spellcheck="false" aria-label="輸入文字"></textarea>
+    <textarea id="ta" placeholder="在此輸入文字" spellcheck="false" aria-label="輸入文字"></textarea>
     <div class="meta"><span>Enter 換行</span><span id="counter"></span></div>
   </section>
 
   <section class="card">
-    <h2 class="card-title">程式碼區塊預覽</h2>
+    <h2 class="card-title">預覽效果</h2>
     <div class="previews" id="previews"></div>
   </section>
 
@@ -248,431 +583,561 @@ textarea::placeholder{color:var(--text-3)}
     <h2 class="card-title">原始語法</h2>
     <div class="source" id="sourceWrap">
       <pre id="source" tabindex="0" role="button" aria-label="點擊複製原始語法" title="點擊複製"></pre>
-      <span class="badge">點擊區塊即可複製</span>
+      <span class="badge">點擊複製</span>
     </div>
-    <button id="copy" class="primary btn-copy">複製為 Discord 格式</button>
-    <p class="hint" style="margin:12px 2px 0">區塊中的 ␛ 代表 ESC 控制字元，複製時會轉為真正的控制字元，貼到 Discord 即可正確顯示顏色。</p>
+    <p class="hint" style="margin:16px 0 0">區塊中的 ␛ 代表 ESC 控制字元，複製時會轉為真正的控制字元，貼到 Discord 即可正確顯示顏色。</p>
   </section>
 
 </div>
-<p class="hint" style="text-align:center;margin:0 0 20px">本工具為非官方工具，與 Discord 無關聯，亦未經 Discord 認可。</p>
+<p class="hint" style="margin:0 0 20px">由 Claude 協助製作。此為非官方工具，與 Discord 無關。</p>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
 <script>
 /* ===== 色票 ===== */
-// Discord 四種配色的 ANSI 8 色（0–7）；亮白（97）另外定義
-const THEMES = [
-  { name:"明亮", bg:"#F4F5FA", fg:"#4F4F56", code:"#F4F5FA", border:"#CFCFD6",
-    ansi:["#000000","hsl(0 74.869% 62.549%)","hsl(142.041 46.226% 41.569%)","hsl(36.875 100% 37.647%)","hsl(212.514 80.995% 56.667%)","hsl(315.375 74.766% 58.039%)","hsl(184.049 100% 31.961%)","hsl(230 4.286% 72.549%)"] },
-  { name:"灰暗", bg:"#353748", fg:"#F9F6F9", code:"#353748", border:"#494A59",
-    ansi:["#000000","hsl(0.863 78.531% 65.294%)","hsl(141.064 40.517% 45.49%)","hsl(37.573 100% 40.392%)","hsl(212.695 81.463% 59.804%)","hsl(315.349 89.583% 62.353%)","hsl(183.976 95.402% 34.118%)","hsl(230 4.286% 72.549%)"] },
-  { name:"黑暗", bg:"#1F202F", fg:"#DEDBE0", code:"#1F202F", border:"#373745",
-    ansi:["#000000","hsl(358.421 69.725% 57.255%)","hsl(146.316 67.857% 32.941%)","hsl(36.201 100% 35.098%)","hsl(211.176 80.315% 50.196%)","hsl(315.6 64.103% 54.118%)","hsl(184.832 100% 29.216%)","hsl(230 4.286% 72.549%)"] },
-  { name:"條紋晶體", bg:"#070813", fg:"#C3C0C9", code:"#070813", border:"#292A34",
-    ansi:["#000000","hsl(355.636 64.706% 50%)","hsl(151.406 100% 25.098%)","hsl(35.273 100% 32.353%)","hsl(209.151 100% 41.569%)","hsl(315.672 55.372% 47.451%)","hsl(184.889 100% 26.471%)","hsl(230 4.286% 72.549%)"] }
-];
+// Discord 四種配色
+const THEMES = [{
+    name: "明亮",
+    bg: "#F4F5FA",
+    fg: "#4F4F56",
+    code: "#F4F5FA",
+    border: "#CFCFD6",
+    ansi: ["#000000", "hsl(0 74.869% 62.549%)", "hsl(142.041 46.226% 41.569%)", "hsl(36.875 100% 37.647%)", "hsl(212.514 80.995% 56.667%)", "hsl(315.375 74.766% 58.039%)", "hsl(184.049 100% 31.961%)", "hsl(230 4.286% 72.549%)"]
+}, {
+    name: "灰暗",
+    bg: "#353748",
+    fg: "#F9F6F9",
+    code: "#353748",
+    border: "#494A59",
+    ansi: ["#000000", "hsl(0.863 78.531% 65.294%)", "hsl(141.064 40.517% 45.49%)", "hsl(37.573 100% 40.392%)", "hsl(212.695 81.463% 59.804%)", "hsl(315.349 89.583% 62.353%)", "hsl(183.976 95.402% 34.118%)", "hsl(230 4.286% 72.549%)"]
+}, {
+    name: "黑暗",
+    bg: "#1F202F",
+    fg: "#DEDBE0",
+    code: "#1F202F",
+    border: "#373745",
+    ansi: ["#000000", "hsl(358.421 69.725% 57.255%)", "hsl(146.316 67.857% 32.941%)", "hsl(36.201 100% 35.098%)", "hsl(211.176 80.315% 50.196%)", "hsl(315.6 64.103% 54.118%)", "hsl(184.832 100% 29.216%)", "hsl(230 4.286% 72.549%)"]
+}, {
+    name: "條紋晶體",
+    bg: "#070813",
+    fg: "#C3C0C9",
+    code: "#070813",
+    border: "#292A34",
+    ansi: ["#000000", "hsl(355.636 64.706% 50%)", "hsl(151.406 100% 25.098%)", "hsl(35.273 100% 32.353%)", "hsl(209.151 100% 41.569%)", "hsl(315.672 55.372% 47.451%)", "hsl(184.889 100% 26.471%)", "hsl(230 4.286% 72.549%)"]
+}];
 const BRIGHT_WHITE = "#ffffff";
-// 一般色：黑、白（亮白 97）、紅、綠、黃、藍、紫紅、青、淺灰
-const CLASSIC = [ {n:"黑",i:0}, {n:"白",i:15}, {n:"紅",i:1}, {n:"綠",i:2}, {n:"黃",i:3}, {n:"藍",i:4}, {n:"紫紅",i:5}, {n:"青",i:6}, {n:"淺灰",i:7} ];
-const CUSTOM_DEFAULT = ["#000000","#FFFFFF","#DE4040","#40DE40","#4040DE","#FFD800","#F5A9B8","#5BCEFA"];
-
+// 一般色
+const CLASSIC = [
+{ n: "黑", i: 0 }, 
+{ n: "白", i: 15 }, 
+{ n: "紅", i: 1 }, 
+{ n: "綠", i: 2 }, 
+{ n: "黃", i: 3}, 
+{ n: "藍", i: 4}, 
+{ n: "紫", i: 5}, 
+{ n: "青", i: 6 }, 
+{ n: "灰", i: 7 }
+];
+// 自訂色
+const CUSTOM_DEFAULT = ["#FFD800", "#F5A9B8", "#5BCEFA", "#DE4040", "#40DE40"];
 /* ===== 資料模型：每個字元各自保存樣式 =====
    顏色：null | {k:"a", i:0-15}（一般色；15 為亮白）| {k:"x", hex:"#RRGGBB"}（自訂色） */
-const DEF = () => ({ f:null, b:null, bo:false, it:false, u:false, st:false });
-const clone = s => ({ ...s });
+const DEF = () => ({
+    f: null,
+    b: null,
+    bo: false,
+    it: false,
+    u: false,
+    st: false
+});
+const clone = s => ({ ...s
+});
 const colorKey = c => c ? (c.k + (c.k === "a" ? c.i : c.hex)) : "";
 const key = s => [colorKey(s.f), colorKey(s.b), s.bo, s.it, s.u, s.st].join("|");
 const isDef = s => key(s) === key(DEF());
-const esc = t => t.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
-
+const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 let styles = [];
 let lastText = "";
 let mode = "fg";
 let customColors = CUSTOM_DEFAULT.slice();
 let selCustom = 0;
-const fxColors = { gradient:["#FD9855","#D161A2"], zebra:["#A35454","#FFB2B2"] };
-
+const fxColors = {
+    gradient: ["#FCA5A5", "#259BE9"], // 漸層預設
+    zebra: ["#16A085", "#F4D03F"] // 交替預設
+};
 const ta = document.getElementById("ta");
 const source = document.getElementById("source");
 const sourceWrap = document.getElementById("sourceWrap");
 const counter = document.getElementById("counter");
 const toastEl = document.getElementById("toast");
 
-function toast(msg){
-  toastEl.textContent = msg;
-  toastEl.classList.add("show");
-  clearTimeout(toast._t);
-  toast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
+function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => toastEl.classList.remove("show"), 1800);
 }
-
 /* 依輸入前後差異保留未改動字元的樣式；新字元沿用前一字元的樣式 */
-function syncFromInput(){
-  const oldT = lastText, newT = ta.value;
-  const m = Math.min(oldT.length, newT.length);
-  let p = 0;
-  while (p < m && oldT[p] === newT[p]) p++;
-  let sfx = 0;
-  while (sfx < m - p && oldT[oldT.length-1-sfx] === newT[newT.length-1-sfx]) sfx++;
-  const insLen = newT.length - p - sfx;
-  const inherit = p > 0 ? clone(styles[p-1]) : DEF();
-  const ins = Array.from({length:insLen}, () => clone(inherit));
-  styles = styles.slice(0,p).concat(ins, styles.slice(oldT.length - sfx));
-  lastText = newT;
+function syncFromInput() {
+    const oldT = lastText,
+        newT = ta.value;
+    const m = Math.min(oldT.length, newT.length);
+    let p = 0;
+    while (p < m && oldT[p] === newT[p]) p++;
+    let sfx = 0;
+    while (sfx < m - p && oldT[oldT.length - 1 - sfx] === newT[newT.length - 1 - sfx]) sfx++;
+    const insLen = newT.length - p - sfx;
+    const inherit = p > 0 ? clone(styles[p - 1]) : DEF();
+    const ins = Array.from({
+        length: insLen
+    }, () => clone(inherit));
+    styles = styles.slice(0, p).concat(ins, styles.slice(oldT.length - sfx));
+    lastText = newT;
 }
-
 /* ===== 復原／重做：同時記錄文字與每個字元的樣式 ===== */
 const undoStack = [];
 const redoStack = [];
 let lastPushKind = null;
-let lastPushTime = 0;
 
-function snapshot(){
-  return { text: ta.value, styles: styles.map(clone), s: ta.selectionStart, e: ta.selectionEnd };
+function snapshot() {
+    return {
+        text: ta.value,
+        styles: styles.map(clone),
+        s: ta.selectionStart,
+        e: ta.selectionEnd
+    };
 }
-
 /* 連續輸入的字元合併為一步；樣式操作與換行等則各自成一步 */
-function pushUndo(kind){
-  const now = Date.now();
-  if (kind === "type" && lastPushKind === "type"){
-    lastPushTime = now;
-    return;
-  }
-  undoStack.push(snapshot());
-  if (undoStack.length > 200) undoStack.shift();
-  redoStack.length = 0;
-  lastPushKind = kind;
-  lastPushTime = now;
+function pushUndo(kind) {
+    if (kind === "type" && lastPushKind === "type") {
+        return;
+    }
+    undoStack.push(snapshot());
+    if (undoStack.length > 200) undoStack.shift();
+    redoStack.length = 0;
+    lastPushKind = kind;
 }
 
-function restoreSnapshot(snap){
-  ta.value = snap.text;
-  styles = snap.styles.map(clone);
-  lastText = snap.text;
-  ta.setSelectionRange(snap.s, snap.e);
-  lastPushKind = null;
-  render();
-  refreshFmtButtons();
+function restoreSnapshot(snap) {
+    ta.value = snap.text;
+    styles = snap.styles.map(clone);
+    lastText = snap.text;
+    ta.setSelectionRange(snap.s, snap.e);
+    lastPushKind = null;
+    render();
+    refreshFmtButtons();
 }
 
-function undo(){
-  if (!undoStack.length){ toast("沒有可以復原的操作"); return; }
-  redoStack.push(snapshot());
-  restoreSnapshot(undoStack.pop());
+function undo() {
+    if (!undoStack.length) {
+        toast("沒有可復原的操作");
+        return;
+    }
+    redoStack.push(snapshot());
+    restoreSnapshot(undoStack.pop());
 }
 
-function redo(){
-  if (!redoStack.length){ toast("沒有可以重做的操作"); return; }
-  undoStack.push(snapshot());
-  restoreSnapshot(redoStack.pop());
+function redo() {
+    if (!redoStack.length) {
+        toast("沒有可重做的操作");
+        return;
+    }
+    undoStack.push(snapshot());
+    restoreSnapshot(redoStack.pop());
 }
 
-function selection(){ return { s: ta.selectionStart, e: ta.selectionEnd }; }
-
+function selection() {
+    return {
+        s: ta.selectionStart,
+        e: ta.selectionEnd
+    };
+}
 /* 對選取範圍套用修改；每個字元的樣式物件彼此獨立，直接覆寫即可 */
-function applyToSel(fn){
-  const {s,e} = selection();
-  if (s === e){ toast("請先在輸入框中選取要套用的文字"); return false; }
-  pushUndo("style");
-  for (let i = s; i < e; i++) fn(styles[i], i - s, e - s);
-  render();
-  ta.focus();
-  ta.setSelectionRange(s, e);
-  refreshFmtButtons();
-  return true;
+function applyToSel(fn) {
+    const {
+        s,
+        e
+    } = selection();
+    if (s === e) {
+        toast("請先在輸入框中選取要套用的文字");
+        return false;
+    }
+    pushUndo("style");
+    for (let i = s; i < e; i++) fn(styles[i], i - s, e - s);
+    render();
+    ta.focus();
+    ta.setSelectionRange(s, e);
+    refreshFmtButtons();
+    return true;
 }
 
-function setColor(color){
-  applyToSel(st => { st[mode === "fg" ? "f" : "b"] = color; });
+function setColor(color) {
+    applyToSel(st => {
+        st[mode === "fg" ? "f" : "b"] = color;
+    });
 }
 
-function toggleFmt(prop){
-  const {s,e} = selection();
-  if (s === e){ toast("請先在輸入框中選取要套用的文字"); return; }
-  const all = styles.slice(s,e).every(x => x[prop]);
-  applyToSel(x => { x[prop] = !all; });
+function toggleFmt(prop) {
+    const {
+        s,
+        e
+    } = selection();
+    if (s === e) {
+        toast("請先在輸入框中選取要套用的文字");
+        return;
+    }
+    const all = styles.slice(s, e).every(x => x[prop]);
+    applyToSel(x => {
+        x[prop] = !all;
+    });
 }
 
-function refreshFmtButtons(){
-  const {s,e} = selection();
-  const sel = s !== e ? styles.slice(s,e) : [];
-  const on = p => sel.length > 0 && sel.every(x => x[p]);
-  document.getElementById("fmtBo").classList.toggle("on", on("bo"));
-  document.getElementById("fmtIt").classList.toggle("on", on("it"));
-  document.getElementById("fmtU").classList.toggle("on", on("u"));
-  document.getElementById("fmtSt").classList.toggle("on", on("st"));
+function refreshFmtButtons() {
+    const {
+        s,
+        e
+    } = selection();
+    const sel = s !== e ? styles.slice(s, e) : [];
+    const on = p => sel.length > 0 && sel.every(x => x[p]);
+    document.getElementById("fmtBo").classList.toggle("on", on("bo"));
+    document.getElementById("fmtIt").classList.toggle("on", on("it"));
+    document.getElementById("fmtU").classList.toggle("on", on("u"));
+    document.getElementById("fmtSt").classList.toggle("on", on("st"));
 }
-
 /* ===== 效果 ===== */
-function hsl2rgb(h,s,l){
-  const a = s*Math.min(l,1-l);
-  const f = (n,k=(n+h/30)%12) => l - a*Math.max(Math.min(k-3,9-k,1),-1);
-  return [f(0),f(8),f(4)];
+function hsl2rgb(h, s, l) {
+    const a = s * Math.min(l, 1 - l);
+    const f = (n, k = (n + h / 30) % 12) => l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+    return [f(0), f(8), f(4)];
 }
-const hexToRgb = h => [1,3,5].map(i => parseInt(h.slice(i,i+2),16));
-const rgbToHex = c => "#" + c.map(v => Math.round(v).toString(16).padStart(2,"0")).join("").toUpperCase();
+const hexToRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const rgbToHex = c => "#" + c.map(v => Math.round(v).toString(16).padStart(2, "0")).join("").toUpperCase();
 
-function applyEffect(name){
-  const {s,e} = selection();
-  if (s === e){ toast("請先在輸入框中選取要套用的文字"); return; }
-  const n = e - s;
-  applyToSel((st, idx) => {
-    const t = n > 1 ? idx/(n-1) : 0;
-    let hex;
-    if (name === "rainbow") hex = rgbToHex(hsl2rgb(t*360,1,0.5).map(v => v*255));
-    else if (name === "gradient"){
-      const A = hexToRgb(fxColors.gradient[0]), B = hexToRgb(fxColors.gradient[1]);
-      hex = rgbToHex(A.map((v,i) => v*(1-t) + B[i]*t));
-    } else hex = fxColors.zebra[idx % 2];
-    st[mode === "fg" ? "f" : "b"] = { k:"x", hex };
-  });
+function applyEffect(name) {
+    const {
+        s,
+        e
+    } = selection();
+    if (s === e) {
+        toast("請先在輸入框中選取要套用的文字");
+        return;
+    }
+    const n = e - s;
+    applyToSel((st, idx) => {
+        const t = n > 1 ? idx / (n - 1) : 0;
+        let hex;
+        if (name === "rainbow") hex = rgbToHex(hsl2rgb(t * 360, 1, 0.5).map(v => v * 255));
+        else if (name === "gradient") {
+            const A = hexToRgb(fxColors.gradient[0]),
+                B = hexToRgb(fxColors.gradient[1]);
+            hex = rgbToHex(A.map((v, i) => v * (1 - t) + B[i] * t));
+        } else hex = fxColors.zebra[idx % 2];
+        st[mode === "fg" ? "f" : "b"] = {
+            k: "x",
+            hex
+        };
+    });
 }
-
 /* ===== 輸出 ===== */
-function codeFor(c, isBg){
-  if (c.k === "x") return (isBg ? "48;2;" : "38;2;") + hexToRgb(c.hex).join(";");
-  const base = c.i < 8 ? (isBg ? 40 : 30) + c.i : (isBg ? 100 : 90) + (c.i - 8);
-  return String(base);
+function codeFor(c, isBg) {
+    if (c.k === "x") return (isBg ? "48;2;" : "38;2;") + hexToRgb(c.hex).join(";");
+    const base = c.i < 8 ? (isBg ? 40 : 30) + c.i : (isBg ? 100 : 90) + (c.i - 8);
+    return String(base);
 }
 /* prev 為目前已生效的樣式；若 prev 是預設值就不需要 0 重設，省略 0; */
-function sgr(st, prev){
-  const c = prev && isDef(prev) ? [] : ["0"];
-  if (st.bo) c.push("1");
-  if (st.it) c.push("3");
-  if (st.u)  c.push("4");
-  if (st.st) c.push("9");
-  if (st.f) c.push(codeFor(st.f, false));
-  if (st.b) c.push(codeFor(st.b, true));
-  return "\u001b[" + c.join(";") + "m";
+function sgr(st, prev) {
+    const c = prev && isDef(prev) ? [] : ["0"];
+    if (st.bo) c.push("1");
+    if (st.it) c.push("3");
+    if (st.u) c.push("4");
+    if (st.st) c.push("9");
+    if (st.f) c.push(codeFor(st.f, false));
+    if (st.b) c.push(codeFor(st.b, true));
+    return "\u001b[" + c.join(";") + "m";
 }
-
 /* 依行分組，相同樣式的連續字元合併 */
-function lines(){
-  const t = ta.value;
-  const res = [[]];
-  let i = 0;
-  for (const ch of t){
-    if (ch === "\n"){ res.push([]); i += 1; continue; }
-    const st = styles[i] || DEF();
-    const k = key(st);
-    const last = res[res.length-1];
-    if (last.length && last[last.length-1].k === k) last[last.length-1].text += ch;
-    else last.push({ k, st, text: ch });
-    i += ch.length;
-  }
-  return res;
-}
-
-/* 每行從預設狀態開始，行尾重設，避免控制碼跨行殘留 */
-function toAnsi(){
-  const body = lines().map(line => {
-    let out = "", cur = DEF();
-    for (const r of line){
-      if (r.k !== key(cur)){
-        out += isDef(r.st) ? "\u001b[0m" : sgr(r.st, cur);
-        cur = r.st;
-      }
-      out += r.text;
+function lines() {
+    const t = ta.value;
+    const res = [
+        []
+    ];
+    let i = 0;
+    for (const ch of t) {
+        if (ch === "\n") {
+            res.push([]);
+            i += 1;
+            continue;
+        }
+        const st = styles[i] || DEF();
+        const k = key(st);
+        const last = res[res.length - 1];
+        if (last.length && last[last.length - 1].k === k) last[last.length - 1].text += ch;
+        else last.push({
+            k,
+            st,
+            text: ch
+        });
+        i += ch.length;
     }
-    if (!isDef(cur)) out += "\u001b[0m";
-    return out;
-  }).join("\n");
-  return "```ansi\n" + body + "\n```";
+    return res;
 }
-
+/* 每行從預設狀態開始，行尾重設，避免控制碼跨行殘留 */
+function toAnsi() {
+    const body = lines().map(line => {
+        let out = "",
+            cur = DEF();
+        for (const r of line) {
+            if (r.k !== key(cur)) {
+                out += isDef(r.st) ? "\u001b[0m" : sgr(r.st, cur);
+                cur = r.st;
+            }
+            out += r.text;
+        }
+        if (!isDef(cur)) out += "\u001b[0m";
+        return out;
+    }).join("\n");
+    return "```ansi\n" + body + "\n```";
+}
 /* ===== 渲染 ===== */
-function colorCss(c, theme){
-  if (!c) return null;
-  if (c.k === "x") return c.hex;
-  if (c.i === 15) return BRIGHT_WHITE;
-  if (c.i >= 8) return null;
-  return theme.ansi[c.i];
+function colorCss(c, theme) {
+    if (!c) return null;
+    if (c.k === "x") return c.hex;
+    if (c.i === 15) return BRIGHT_WHITE;
+    if (c.i >= 8) return null;
+    return theme.ansi[c.i];
 }
 
-function renderPreviews(){
-  const hasText = ta.value.trim().length > 0;
-  const body = lines();
-  document.getElementById("previews").innerHTML = THEMES.map(th => {
-    const html = hasText
-      ? body.map(line => line.map(r => {
-          const s = r.st;
-          let css = "";
-          const f = colorCss(s.f, th), b = colorCss(s.b, th);
-          if (f) css += `color:${f};`;
-          if (b) css += `background:${b};`;
-          if (s.bo) css += "font-weight:700;";
-          if (s.it) css += "font-style:italic;";
-          const deco = [s.u ? "underline" : "", s.st ? "line-through" : ""].filter(Boolean).join(" ");
-          if (deco) css += `text-decoration:${deco};`;
-          return `<span style="${css}">${esc(r.text)}</span>`;
-        }).join("")).join("\n")
-      : "";
-    return `
+function renderPreviews() {
+    const hasText = ta.value.trim().length > 0;
+    const body = lines();
+    document.getElementById("previews").innerHTML = THEMES.map(th => {
+        const html = hasText ? body.map(line => line.map(r => {
+            const s = r.st;
+            let css = "";
+            const f = colorCss(s.f, th),
+                b = colorCss(s.b, th);
+            if (f) css += `color:${f};`;
+            if (b) css += `background:${b};`;
+            if (s.bo) css += "font-weight:bold;";
+            if (s.it) css += "font-style:italic;";
+            const deco = [s.u ? "underline" : "", s.st ? "line-through" : ""].filter(Boolean).join(" ");
+            if (deco) css += `text-decoration:${deco};`;
+            return `<span style="${css}">${esc(r.text)}</span>`;
+        }).join("")).join("\n") : "";
+        return `
       <div class="pv-row">
         <div class="pv-label"><b>${th.name}</b></div>
         <div class="codeblock" style="background:${th.code};color:${th.fg};border:1px solid ${th.border}">${hasText ? html : `<span class="placeholder">預覽會顯示在這裡</span>`}</div>
       </div>`;
-  }).join("");
+    }).join("");
 }
 
-function render(){
-  renderPreviews();
-  const real = toAnsi();
-  source.textContent = ta.value.trim() ? real.replace(/\u001b/g, "␛") : "（尚無內容）";
-  const len = real.length;
-  counter.textContent = `${len} / 2000 字元（超過 2000 需 Nitro，上限 4000）`;
-  counter.style.color = len > 4000 ? "var(--bad)" : len > 2000 ? "var(--warn)" : "";
+function render() {
+    renderPreviews();
+    const real = toAnsi();
+    source.textContent = ta.value.trim() ? real.replace(/\u001b/g, "␛") : "（尚無內容）";
+    const len = real.length;
+    counter.textContent = `${len} / 2000 字元（超過 2000 需 Nitro，上限 4000）`;
+    counter.style.color = len > 4000 ? "var(--bad)" : len > 2000 ? "var(--warn)" : "";
 }
-
 /* ===== 一般色 ===== */
 const classicEl = document.getElementById("classic");
-CLASSIC.forEach(({n,i}) => {
-  const b = document.createElement("button");
-  b.className = "swatch";
-  b.style.background = i === 15 ? BRIGHT_WHITE : THEMES[1].ansi[i];
-  b.title = n;
-  b.setAttribute("aria-label", n);
-  b.onclick = () => setColor({k:"a", i});
-  classicEl.appendChild(b);
+CLASSIC.forEach(({
+    n,
+    i
+}) => {
+    const b = document.createElement("button");
+    b.className = "swatch";
+    b.style.background = i === 15 ? BRIGHT_WHITE : THEMES[1].ansi[i];
+    b.title = n;
+    b.setAttribute("aria-label", n);
+    b.onclick = () => setColor({
+        k: "a",
+        i
+    });
+    classicEl.appendChild(b);
 });
-
 /* ===== 自訂色（點選色塊調整，按「確認套用」才套用） ===== */
 const customEl = document.getElementById("custom");
 const customCurrent = document.getElementById("customCurrent");
-function refreshCustomCurrent(){
-  customCurrent.querySelector("i").style.background = customColors[selCustom];
-  customCurrent.querySelector("code").textContent = customColors[selCustom].toUpperCase();
+
+function refreshCustomCurrent() {
+    customCurrent.querySelector("i").style.background = customColors[selCustom];
+    customCurrent.querySelector("code").textContent = customColors[selCustom].toUpperCase();
 }
 customColors.forEach((hex, i) => {
-  const slot = document.createElement("label");
-  slot.className = "custom-slot" + (i === selCustom ? " sel" : "");
-  slot.style.background = hex;
-  slot.title = "點選以編輯此自訂色";
-  const inp = document.createElement("input");
-  inp.type = "color";
-  inp.value = hex;
-  inp.setAttribute("aria-label", "自訂色 " + (i+1));
-  inp.addEventListener("focus", () => select(i));
-  inp.addEventListener("click", () => select(i));
-  inp.addEventListener("input", () => {
-    customColors[i] = inp.value.toUpperCase();
-    slot.style.background = customColors[i];
-    if (selCustom === i) refreshCustomCurrent();
-  });
-  slot.appendChild(inp);
-  customEl.appendChild(slot);
+    const slot = document.createElement("label");
+    slot.className = "custom-slot" + (i === selCustom ? " sel" : "");
+    slot.style.background = hex;
+    slot.title = "點選以編輯此自訂色";
+    const inp = document.createElement("input");
+    inp.type = "color";
+    inp.value = hex;
+    inp.setAttribute("aria-label", "自訂色 " + (i + 1));
+    inp.addEventListener("focus", () => select(i));
+    inp.addEventListener("click", () => select(i));
+    inp.addEventListener("input", () => {
+        customColors[i] = inp.value.toUpperCase();
+        slot.style.background = customColors[i];
+        if (selCustom === i) refreshCustomCurrent();
+    });
+    slot.appendChild(inp);
+    customEl.appendChild(slot);
 });
-function select(i){
-  selCustom = i;
-  customEl.querySelectorAll(".custom-slot").forEach((s,j) => s.classList.toggle("sel", j === i));
-  refreshCustomCurrent();
+
+function select(i) {
+    selCustom = i;
+    customEl.querySelectorAll(".custom-slot").forEach((s, j) => s.classList.toggle("sel", j === i));
+    refreshCustomCurrent();
 }
 refreshCustomCurrent();
 document.getElementById("applyCustom").onclick = () => {
-  if (!applyToSel(st => { st[mode === "fg" ? "f" : "b"] = {k:"x", hex: customColors[selCustom].toUpperCase()}; })) return;
-  toast("已套用自訂色 " + customColors[selCustom].toUpperCase());
+    if (!applyToSel(st => {
+            st[mode === "fg" ? "f" : "b"] = {
+                k: "x",
+                hex: customColors[selCustom].toUpperCase()
+            };
+        })) return;
+    toast("已套用自訂色 " + customColors[selCustom].toUpperCase());
 };
-
 /* ===== 漸層／斑馬紋 ===== */
-function updateFxPreview(){
-  document.getElementById("gPrev").style.background = `linear-gradient(90deg, ${fxColors.gradient[0]}, ${fxColors.gradient[1]})`;
-  document.getElementById("zPrev").style.background = `repeating-linear-gradient(90deg, ${fxColors.zebra[0]} 0 10%, ${fxColors.zebra[1]} 10% 20%)`;
+function updateFxPreview() {
+    document.getElementById("gPrev").style.background = `linear-gradient(90deg, ${fxColors.gradient[0]}, ${fxColors.gradient[1]})`;
+    document.getElementById("zPrev").style.background = `repeating-linear-gradient(90deg, ${fxColors.zebra[0]} 0 10%, ${fxColors.zebra[1]} 10% 20%)`;
 }
-function bindFx(inputId, hexId, arr, idx){
-  const inp = document.getElementById(inputId);
-  const hex = document.getElementById(hexId);
-  inp.value = fxColors[arr][idx];
-  hex.textContent = fxColors[arr][idx];
-  inp.addEventListener("input", () => {
-    fxColors[arr][idx] = inp.value.toUpperCase();
+
+function bindFx(inputId, hexId, arr, idx) {
+    const inp = document.getElementById(inputId);
+    const hex = document.getElementById(hexId);
+    inp.value = fxColors[arr][idx];
     hex.textContent = fxColors[arr][idx];
-    updateFxPreview();
-  });
+    inp.addEventListener("input", () => {
+        fxColors[arr][idx] = inp.value.toUpperCase();
+        hex.textContent = fxColors[arr][idx];
+        updateFxPreview();
+    });
 }
-bindFx("gA","gAHex","gradient",0); bindFx("gB","gBHex","gradient",1);
-bindFx("zA","zAHex","zebra",0); bindFx("zB","zBHex","zebra",1);
+bindFx("gA", "gAHex", "gradient", 0);
+bindFx("gB", "gBHex", "gradient", 1);
+bindFx("zA", "zAHex", "zebra", 0);
+bindFx("zB", "zBHex", "zebra", 1);
 updateFxPreview();
 document.querySelectorAll(".fx").forEach(b => b.onclick = () => applyEffect(b.dataset.fx));
-
 /* ===== 控制項 ===== */
-function setMode(m){
-  mode = m;
-  document.getElementById("modeFg").classList.toggle("on", m === "fg");
-  document.getElementById("modeBg").classList.toggle("on", m === "bg");
+function setMode(m) {
+    mode = m;
+    document.getElementById("modeFg").classList.toggle("on", m === "fg");
+    document.getElementById("modeBg").classList.toggle("on", m === "bg");
 }
 document.getElementById("modeFg").onclick = () => setMode("fg");
 document.getElementById("modeBg").onclick = () => setMode("bg");
-document.getElementById("resetCur").onclick = () => applyToSel(st => { st[mode === "fg" ? "f" : "b"] = null; });
-document.getElementById("fmtClear").onclick = () => applyToSel(st => { st.bo = false; st.it = false; st.u = false; st.st = false; });
+document.getElementById("resetCur").onclick = () => applyToSel(st => {
+    st[mode === "fg" ? "f" : "b"] = null;
+});
+document.getElementById("fmtClear").onclick = () => applyToSel(st => {
+    st.bo = false;
+    st.it = false;
+    st.u = false;
+    st.st = false;
+});
 document.getElementById("fmtBo").onclick = () => toggleFmt("bo");
 document.getElementById("fmtIt").onclick = () => toggleFmt("it");
 document.getElementById("fmtU").onclick = () => toggleFmt("u");
 document.getElementById("fmtSt").onclick = () => toggleFmt("st");
-
 /* 文字編輯前先記錄，並攔截瀏覽器原生復原（原生復原不會同步樣式） */
 ta.addEventListener("beforeinput", e => {
-  if (e.inputType === "historyUndo"){ e.preventDefault(); undo(); return; }
-  if (e.inputType === "historyRedo"){ e.preventDefault(); redo(); return; }
-  // 輸入法組字已在 compositionstart 記錄過，組字期間的每個按鍵不另外記錄
-  if (e.isComposing || /Composition/.test(e.inputType)) return;
-  // 空白與刪除併入前一個字的步驟；新詞的第一個字、換行、貼上則另起一步
-  const t = e.inputType;
-  const isTyping = /^(insert|delete)/.test(t) && t !== "insertFromPaste" && t !== "insertLineBreak" && t !== "insertParagraph";
-  let kind = "edit";
-  if (isTyping){
-    const ch = e.data || "";
-    const prevCh = ta.value[ta.selectionStart - 1] || "";
-    const startsWord = ch !== "" && !/\s/.test(ch) && /\s/.test(prevCh);
-    kind = startsWord ? "edit" : "type";
-  }
-  pushUndo(kind);
+    if (e.inputType === "historyUndo") {
+        e.preventDefault();
+        undo();
+        return;
+    }
+    if (e.inputType === "historyRedo") {
+        e.preventDefault();
+        redo();
+        return;
+    }
+    // 輸入法組字已在 compositionstart 記錄過，組字期間的每個按鍵不另外記錄
+    if (e.isComposing || /Composition/.test(e.inputType)) return;
+    // 空白與刪除併入前一個字的步驟；新詞的第一個字、換行、貼上則另起一步
+    const t = e.inputType;
+    const isTyping = /^(insert|delete)/.test(t) && t !== "insertFromPaste" && t !== "insertLineBreak" && t !== "insertParagraph";
+    let kind = "edit";
+    if (isTyping) {
+        const ch = e.data || "";
+        const prevCh = ta.value[ta.selectionStart - 1] || "";
+        const startsWord = ch !== "" && !/\s/.test(ch) && /\s/.test(prevCh);
+        kind = startsWord ? "edit" : "type";
+    }
+    pushUndo(kind);
 });
-
 /* 輸入法組字：開始組字時記錄一次，組字中的所有變動視為同一步 */
 ta.addEventListener("compositionstart", () => {
-  const prevCh = ta.value[ta.selectionStart - 1] || "";
-  pushUndo(prevCh && !/\s/.test(prevCh) ? "type" : "edit");
+    const prevCh = ta.value[ta.selectionStart - 1] || "";
+    pushUndo(prevCh && !/\s/.test(prevCh) ? "type" : "edit");
 });
-
 document.addEventListener("keydown", e => {
-  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
-  const k = e.key.toLowerCase();
-  if (k === "z" && !e.shiftKey){ e.preventDefault(); undo(); }
-  else if ((k === "z" && e.shiftKey) || k === "y"){ e.preventDefault(); redo(); }
+    if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+    const k = e.key.toLowerCase();
+    if (k === "z" && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+    } else if ((k === "z" && e.shiftKey) || k === "y") {
+        e.preventDefault();
+        redo();
+    }
 });
-
-ta.addEventListener("input", () => { syncFromInput(); render(); });
-["select","keyup","mouseup","touchend"].forEach(ev => ta.addEventListener(ev, () => setTimeout(refreshFmtButtons, 0)));
-
+ta.addEventListener("input", () => {
+    syncFromInput();
+    render();
+});
+["select", "keyup", "mouseup", "touchend"].forEach(ev => ta.addEventListener(ev, () => setTimeout(refreshFmtButtons, 0)));
 /* ===== 複製 ===== */
-async function copyText(txt){
-  try { await navigator.clipboard.writeText(txt); return true; } catch(e){}
-  const tmp = document.createElement("textarea");
-  tmp.value = txt; tmp.style.position = "fixed"; tmp.style.opacity = "0";
-  document.body.appendChild(tmp); tmp.select();
-  let ok = false;
-  try { ok = document.execCommand("copy"); } catch(e){}
-  tmp.remove();
-  return ok;
+async function copyText(txt) {
+    try {
+        await navigator.clipboard.writeText(txt);
+        return true;
+    } catch (e) {}
+    const tmp = document.createElement("textarea");
+    tmp.value = txt;
+    tmp.style.position = "fixed";
+    tmp.style.opacity = "0";
+    document.body.appendChild(tmp);
+    tmp.select();
+    let ok = false;
+    try {
+        ok = document.execCommand("copy");
+    } catch (e) {}
+    tmp.remove();
+    return ok;
 }
-
-async function doCopy(){
-  if (!ta.value.trim()){ toast("請先輸入文字"); return; }
-  const ok = await copyText(toAnsi());
-  sourceWrap.classList.toggle("copied", ok);
-  setTimeout(() => sourceWrap.classList.remove("copied"), 1200);
-  toast(ok ? "已複製，貼到 Discord 即可" : "複製失敗，請手動選取");
-  const btn = document.getElementById("copy");
-  btn.textContent = ok ? "已複製！" : "複製失敗";
-  btn.classList.toggle("done", ok);
-  btn.classList.toggle("fail", !ok);
-  clearTimeout(btn._t);
-  btn._t = setTimeout(() => { btn.textContent = "複製為 Discord 格式"; btn.classList.remove("done","fail"); }, 1800);
+/* 提示列依狀態顯示：預設／成功／失敗／未輸入文字 */
+const BADGE_DEFAULT = "點擊複製";
+const badgeEl = sourceWrap.querySelector(".badge");
+let badgeTimer = null;
+function setBadge(text, state) {
+    sourceWrap.classList.remove("copied", "failed", "warn");
+    if (state) sourceWrap.classList.add(state);
+    badgeEl.textContent = text;
+    clearTimeout(badgeTimer);
+    badgeTimer = setTimeout(() => {
+        sourceWrap.classList.remove("copied", "failed", "warn");
+        badgeEl.textContent = BADGE_DEFAULT;
+    }, 2000);
 }
-
-document.getElementById("copy").onclick = doCopy;
+async function doCopy() {
+    if (!ta.value.trim()) {
+        setBadge("請先輸入文字", "warn");
+        return;
+    }
+    const ok = await copyText(toAnsi());
+    setBadge(ok ? "已複製，貼到 Discord 即可" : "複製失敗，請手動選取", ok ? "copied" : "failed");
+}
 source.onclick = doCopy;
-source.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); doCopy(); } };
-
+source.onkeydown = e => {
+    if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        doCopy();
+    }
+};
 render();
 </script>
 </body>
